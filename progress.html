@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прогресс и достижения — Введение в современные LLM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<article class="article">
+  <span class="kicker">Аналитика и геймификация</span>
+  <h1>🏆 Мой прогресс и достижения</h1>
+  <p>Проходите темы и тесты — система отслеживает ваш путь, начисляет очки и выдаёт бейджи. Данные хранятся в вашем браузере.</p>
+
+  <h2>Общий прогресс по курсу</h2>
+  <div class="progress-track"><div class="progress-fill" id="overall-fill"></div></div>
+  <p id="overall-text" style="color:var(--text-dim);margin-top:10px"></p>
+
+  <div class="stat-grid" style="margin:24px 0">
+    <div class="stat"><div class="num" id="s-topics">0</div><div class="lbl">тем пройдено / 6</div></div>
+    <div class="stat"><div class="num" id="s-quizzes">0</div><div class="lbl">тестов сдано</div></div>
+    <div class="stat"><div class="num" id="s-points">0</div><div class="lbl">очков опыта</div></div>
+    <div class="stat"><div class="num" id="s-level">1</div><div class="lbl">уровень</div></div>
+  </div>
+
+  <h2>Бейджи</h2>
+  <div class="badges" id="badges"></div>
+
+  <h2>Результаты тестов</h2>
+  <div class="table-wrap"><table id="quiz-table">
+    <tr><th>Тест</th><th>Лучший результат</th><th>Статус</th></tr>
+  </table></div>
+
+  <div style="margin-top:24px">
+    <button class="btn" id="reset-progress">Сбросить прогресс</button>
+  </div>
+
+  <div class="callout cyan">
+    <span class="t">💡 На защите</span>
+    <p>Эта страница закрывает майлстоун «Аналитика и геймификация»: трекинг прохождения, очки, уровни и бейджи. В реальной интеграции (например, через Google Forms → Google Sheets) сюда же стекалась бы аналитика по группе студентов.</p>
+  </div>
+
+  <div class="lesson-nav">
+    <a href="assessment.html"><span class="lbl">← Назад</span><div class="ttl">Контроль</div></a>
+    <a class="next" href="methodology.html"><span class="lbl">Далее →</span><div class="ttl">Методология</div></a>
+  </div>
+</article>
+
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+<script>
+(function () {
+  const TOPIC_NAMES = ['Что такое LLM','Attention','Decoder-only','Обучение','Alignment','Современные LLM'];
+  const QUIZ_LABELS = { topic1:'Тема 1', topic2:'Тема 2', topic3:'Тема 3', topic4:'Тема 4', topic5:'Тема 5', topic6:'Тема 6', final:'Итоговый экзамен' };
+
+  function render() {
+    const st = Progress.stats();
+    const data = Progress.read();
+
+    const overall = Math.round((st.topics / 6) * 100);
+    document.getElementById('overall-fill').style.width = overall + '%';
+    document.getElementById('overall-text').textContent =
+      `Пройдено ${st.topics} из 6 тем (${overall}%). Сдано тестов: ${st.quizzesPassed}.`;
+
+    document.getElementById('s-topics').textContent = st.topics;
+    document.getElementById('s-quizzes').textContent = st.quizzesPassed;
+    document.getElementById('s-points').textContent = st.points;
+    document.getElementById('s-level').textContent = 1 + Math.floor(st.points / 100);
+
+    // badges
+    const earned = {
+      first: st.topics >= 1,
+      half: st.topics >= 3,
+      scholar: st.topics >= 6,
+      quizzer: st.quizzesPassed >= 1,
+      sharp: st.quizzesPassed >= 4,
+      master: (data.quizzes && data.quizzes.final && data.quizzes.final.score === data.quizzes.final.total),
+    };
+    const BADGES = [
+      { id:'first', em:'🌱', name:'Старт', desc:'Пройдена первая тема' },
+      { id:'half', em:'🔥', name:'На полпути', desc:'3 темы пройдено' },
+      { id:'scholar', em:'🎓', name:'Выпускник', desc:'Все 6 тем пройдены' },
+      { id:'quizzer', em:'✅', name:'Первый зачёт', desc:'Сдан первый тест' },
+      { id:'sharp', em:'🧠', name:'Острый ум', desc:'4+ теста сдано' },
+      { id:'master', em:'👑', name:'Идеал', desc:'100% на итоговом экзамене' },
+    ];
+    document.getElementById('badges').innerHTML = BADGES.map(b =>
+      `<div class="badge ${earned[b.id] ? 'earned' : ''}">
+        <div class="em">${b.em}</div><div class="bname">${b.name}</div><div class="bdesc">${b.desc}</div></div>`).join('');
+
+    // quiz table
+    const tbl = document.getElementById('quiz-table');
+    tbl.innerHTML = '<tr><th>Тест</th><th>Лучший результат</th><th>Статус</th></tr>';
+    Object.keys(QUIZ_LABELS).forEach(id => {
+      const q = (data.quizzes || {})[id];
+      let res = '—', status = '<span style="color:var(--text-faint)">не пройден</span>';
+      if (q) {
+        const pct = Math.round(q.score / q.total * 100);
+        res = `${q.score}/${q.total} (${pct}%)`;
+        status = pct >= 60 ? '<span style="color:var(--good)">✓ зачёт</span>' : '<span style="color:var(--bad)">пересдача</span>';
+      }
+      tbl.innerHTML += `<tr><td>${QUIZ_LABELS[id]}</td><td>${res}</td><td>${status}</td></tr>`;
+    });
+  }
+
+  document.getElementById('reset-progress').addEventListener('click', () => {
+    if (confirm('Сбросить весь прогресс?')) { localStorage.removeItem(Progress.key); render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИИ-ассистент курса — Введение в современные LLM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<article class="article">
+  <span class="kicker">AI-контент и база знаний</span>
+  <h1>🤖 ИИ-ассистент курса</h1>
+  <p>Задайте вопрос по материалам — ассистент найдёт ответ в базе знаний курса (retrieval по ключевым словам). Это работающий пример идеи RAG из <a href="topic6.html">Темы 6</a>: ответ строится на основе содержимого курса, а не «из головы».</p>
+
+  <div class="chat">
+    <div class="chat-log" id="chat-log"></div>
+    <div class="suggest">
+      <button>Что такое attention?</button>
+      <button>Чем decoder-only отличается от encoder-decoder?</button>
+      <button>Как работает RLHF?</button>
+      <button>Что такое RAG?</button>
+      <button>Когда появился ChatGPT?</button>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chat-input" placeholder="Спросите что-нибудь по курсу…">
+      <button class="btn btn-primary" id="chat-send">Отправить</button>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <span class="t">Как это устроено (честно)</span>
+    <p>Это <strong>клиентский</strong> ассистент: он сопоставляет вопрос с заранее заготовленной базой знаний курса и работает офлайн, без внешних запросов. Так демонстрируется принцип «ответ на основе базы знаний». Чтобы подключить <em>настоящую</em> LLM, см. блок ниже.</p>
+  </div>
+
+  <h2>🔌 Как подключить полноценную LLM</h2>
+  <p>Если нужен живой ИИ (а не база знаний), есть три пути — от простого к продвинутому:</p>
+  <ol>
+    <li><strong>Ссылка на бота.</strong> Создайте кастомного GPT/ассистента в ChatGPT, Poe или HuggingChat, загрузите материалы курса как базу знаний и поставьте сюда ссылку/кнопку.</li>
+    <li><strong>Встроенный виджет.</strong> Многие платформы дают код для встраивания чат-виджета (iframe). Его можно вставить прямо на эту страницу.</li>
+    <li><strong>Свой бэкенд + API.</strong> Небольшой сервер, который принимает вопрос, добавляет релевантные куски курса (RAG) и обращается к API модели. Самый гибкий вариант.</li>
+  </ol>
+
+  <div class="callout cyan">
+    <span class="t">💡 На защите</span>
+    <p>Эта страница закрывает майлстоун «AI-контент и база знаний»: реализован ассистент, отвечающий по материалам дисциплины, и описан путь масштабирования до полноценной LLM с RAG.</p>
+  </div>
+
+  <div class="lesson-nav">
+    <a href="lab.html"><span class="lbl">← Назад</span><div class="ttl">Лаборатория</div></a>
+    <a class="next" href="assessment.html"><span class="lbl">Далее →</span><div class="ttl">Контроль</div></a>
+  </div>
+</article>
+
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+<script src="js/assistant.js"></script>
+</body>
+</html>

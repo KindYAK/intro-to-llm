@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тема 5. Alignment и история ChatGPT — Введение в современные LLM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<article class="article">
+  <span class="kicker">Тема 5 · 4 ак. часа</span>
+  <h1>Выравнивание (alignment) и история ChatGPT</h1>
+  <div class="meta"><span>🎯 цель: понять SFT/RLHF и хронологию развития GPT</span></div>
+
+  <div class="callout">
+    <span class="t">Цель темы</span>
+    <p>Понять, как из «дикого» предсказателя текста делают полезного ассистента (SFT и RLHF), и проследить путь от GPT-1 до современных моделей.</p>
+  </div>
+
+  <h2>1. Проблема: предобученная модель ≠ ассистент</h2>
+  <p>После предобучения (<a href="topic4.html">Тема 4</a>) модель умеет продолжать текст, но не <em>помогать</em>. На вопрос «Как испечь хлеб?» она может выдать ещё пять похожих вопросов — ведь в интернете вопросы часто идут списками. Её нужно <strong>выровнять</strong> с намерениями человека: отвечать полезно, честно и безопасно.</p>
+
+  <h2>2. Этап A — Supervised Fine-Tuning (SFT)</h2>
+  <p>Людям-разметчикам дают запросы, и они пишут <strong>образцовые ответы</strong>. Модель дообучается имитировать эти ответы. Так она усваивает <em>формат</em> диалога: «вопрос → полезный ответ». Это уже похоже на ассистента, но качество ограничено числом написанных вручную примеров.</p>
+
+  <h2>3. Этап B — RLHF (обучение на предпочтениях людей)</h2>
+  <p><strong>RLHF</strong> = Reinforcement Learning from Human Feedback. Идея: вместо того чтобы писать идеальные ответы, людям проще <em>сравнивать</em>. Процесс в три шага:</p>
+  <ol>
+    <li>Модель генерирует <strong>несколько вариантов</strong> ответа на запрос.</li>
+    <li>Человек <strong>ранжирует</strong> их (этот лучше, тот хуже). На этих сравнениях обучается <strong>reward-модель</strong> — она предсказывает, насколько ответ понравится человеку.</li>
+    <li>Основную модель дообучают (алгоритмом RL, напр. PPO) так, чтобы <strong>максимизировать награду</strong> от reward-модели.</li>
+  </ol>
+  <div class="callout cyan">
+    <span class="t">Почему RLHF так важен</span>
+    <p>Именно RLHF превратил способную, но непредсказуемую GPT-3 в удобный ChatGPT. Он научил модель быть полезной, следовать инструкциям и отказываться от вредных запросов.</p>
+  </div>
+
+  <h2>4. DPO и более новые подходы</h2>
+  <p>RLHF сложен в настройке. Позже появился <strong>DPO (Direct Preference Optimization)</strong> — способ учиться прямо на парах «лучше/хуже» без отдельной reward-модели и RL. Проще и стабильнее, поэтому широко используется в открытых моделях. Развиваются и методы вроде Constitutional AI / RLAIF, где обратную связь частично даёт сам ИИ по набору правил.</p>
+
+  <h2>5. Хронология: путь к ChatGPT и дальше</h2>
+  <div class="timeline">
+    <div class="tl"><div class="yr">2017</div><h4>Transformer</h4><p>«Attention is All You Need» — фундамент всего.</p></div>
+    <div class="tl"><div class="yr">2018</div><h4>GPT-1</h4><p>OpenAI показывает идею: предобучение + дообучение. 117 млн параметров.</p></div>
+    <div class="tl"><div class="yr">2019</div><h4>GPT-2</h4><p>1.5 млрд параметров. Удивил связностью генерации; релиз сначала придержали из-за опасений злоупотреблений.</p></div>
+    <div class="tl"><div class="yr">2020</div><h4>GPT-3</h4><p>175 млрд параметров. Открытие few-shot / in-context learning. Стало ясно: масштаб даёт качественный скачок.</p></div>
+    <div class="tl"><div class="yr">2022 (нач.)</div><h4>InstructGPT</h4><p>Применение SFT + RLHF: модель учится следовать инструкциям. Прямой предшественник ChatGPT.</p></div>
+    <div class="tl"><div class="yr">ноябрь 2022</div><h4>ChatGPT</h4><p>Удобный чат-интерфейс + RLHF. 100 млн пользователей за ~2 месяца — самый быстрый рост в истории приложений.</p></div>
+    <div class="tl"><div class="yr">2023</div><h4>GPT-4 и волна конкурентов</h4><p>Мультимодальность, заметный рост рассуждений. Появляются Claude (Anthropic), Llama (Meta, открытые веса), PaLM/Gemini (Google) и др.</p></div>
+    <div class="tl"><div class="yr">2024–2025</div><h4>Reasoning-модели и агенты</h4><p>Модели, «думающие» перед ответом (test-time compute), длинный контекст, мультимодальность по умолчанию, ИИ-агенты. → <a href="topic6.html">Тема 6</a></p></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="t">Главная мысль раздела</span>
+    <p>Прорыв ChatGPT — это не только масштаб. Это сочетание: мощная предобученная decoder-only модель <strong>+ выравнивание (SFT/RLHF)</strong> + удобный интерфейс.</p>
+  </div>
+
+  <h2>Итоги темы</h2>
+  <ul>
+    <li>Предобученную модель надо выровнять, чтобы она помогала.</li>
+    <li>SFT — имитация образцовых ответов; RLHF — обучение на сравнениях людей через reward-модель.</li>
+    <li>DPO — более простая альтернатива RLHF.</li>
+    <li>Путь: Transformer → GPT-1/2/3 → InstructGPT → ChatGPT → GPT-4 → reasoning и агенты.</li>
+  </ul>
+
+  <h2>✅ Проверьте себя</h2>
+  <div id="quiz-mount"></div>
+
+  <div class="complete-bar">
+    <button id="mark-read" class="btn" data-topic="5">Отметить тему как пройденную</button>
+    <span style="color:var(--text-dim)">Прогресс сохранится автоматически.</span>
+  </div>
+
+  <div class="lesson-nav">
+    <a href="topic4.html"><span class="lbl">← Назад</span><div class="ttl">Тема 4. Обучение</div></a>
+    <a class="next" href="topic6.html"><span class="lbl">Далее →</span><div class="ttl">Тема 6. Современные LLM</div></a>
+  </div>
+</article>
+
+<div id="site-footer"></div>
+<script>
+window.QUIZ = { id: 'topic5', questions: [
+  { q: 'Зачем нужно выравнивание (alignment) после предобучения?', opts: ['Чтобы уменьшить модель','Чтобы модель отвечала полезно, честно и безопасно','Чтобы ускорить токенизацию','Чтобы добавить параметры'], answer: 1, explain: 'Предобученная модель просто продолжает текст; alignment делает из неё ассистента.' },
+  { q: 'Что такое SFT?', opts: ['Сжатие модели','Дообучение на образцовых ответах, написанных людьми','Алгоритм токенизации','Тип внимания'], answer: 1, explain: 'Supervised Fine-Tuning — имитация написанных людьми ответов.' },
+  { q: 'Как работает RLHF?', opts: ['Люди ранжируют ответы → обучается reward-модель → по ней дообучают LLM','Модель учится без участия людей','Заменяет attention на RNN','Удаляет редкие токены'], answer: 0, explain: 'Reinforcement Learning from Human Feedback использует сравнения людей и reward-модель.' },
+  { q: 'Чем DPO удобнее классического RLHF?', opts: ['Требует больше GPU','Учится прямо на парах «лучше/хуже» без отдельной reward-модели и RL','Не нужны данные','Работает только с BERT'], answer: 1, explain: 'DPO проще и стабильнее, популярен в открытых моделях.' },
+  { q: 'Когда был публично запущен ChatGPT?', opts: ['2018','2020','ноябрь 2022','2024'], answer: 2, explain: 'Ноябрь 2022 — рекордный рост аудитории.' },
+] };
+</script>
+<script src="js/site.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>

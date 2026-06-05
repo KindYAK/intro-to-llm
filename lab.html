@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практическая лаборатория — Введение в современные LLM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<article class="article">
+  <span class="kicker">Практическая лаборатория · симуляторы</span>
+  <h1>🧪 Поиграйте с тем, как работает LLM</h1>
+  <p>Три интерактивных демо прямо в браузере — чтобы пощупать ключевые идеи курса руками. Ничего устанавливать не нужно.</p>
+
+  <!-- DEMO 1 -->
+  <div class="demo">
+    <h3>1. Токенизатор — как модель «режет» текст</h3>
+    <p style="color:var(--text-dim)">Модель видит не буквы и не слова, а subword-токены (см. <a href="topic4.html">Тему 4</a>). Введите текст и посмотрите на разбиение. <em>Это упрощённая имитация BPE для наглядности.</em></p>
+    <label for="tok-input">Ваш текст:</label>
+    <textarea id="tok-input" rows="3">Большие языковые модели предсказывают следующий токен.</textarea>
+    <div id="tok-output" style="margin:14px 0"></div>
+    <div id="tok-stat" style="color:var(--text-dim);font-size:.9rem"></div>
+  </div>
+
+  <!-- DEMO 2 -->
+  <div class="demo">
+    <h3>2. Температура генерации — уверенность против творчества</h3>
+    <p style="color:var(--text-dim)">Модель выдаёт распределение вероятностей следующего слова. «Температура» меняет его остроту: низкая → предсказуемо, высокая → разнообразно/рискованно. Контекст: <code>«Кошка сидит на …»</code></p>
+    <label>Температура: <b id="temp-val">1.00</b></label>
+    <input type="range" id="temp-slider" min="0.1" max="2" step="0.05" value="1">
+    <div id="temp-bars" style="margin-top:16px"></div>
+    <p style="color:var(--text-faint);font-size:.85rem;margin-top:10px">Подвигайте ползунок к 0.1 — модель почти всегда выберет самый вероятный вариант. К 2.0 — даже маловероятные слова получают шанс.</p>
+  </div>
+
+  <!-- DEMO 3 -->
+  <div class="demo">
+    <h3>3. Карта внимания — кто на кого «смотрит»</h3>
+    <p style="color:var(--text-dim)">Self-attention (см. <a href="topic2.html">Тему 2</a>) связывает слова. Ниже — упрощённая тепловая карта: строка «смотрит» на столбцы; чем ярче и больше число (в %), тем сильнее внимание. <em>Веса демонстрационные.</em></p>
+    <label for="attn-sentence">Фраза (до 8 слов):</label>
+    <input type="text" id="attn-sentence" value="кот сел на тёплый коврик">
+    <div style="margin:14px 0"><button id="attn-render" class="btn btn-primary">Построить карту внимания</button></div>
+    <div id="attn-grid" style="overflow-x:auto"></div>
+  </div>
+
+  <div class="callout cyan">
+    <span class="t">💡 Как использовать на защите</span>
+    <p>Эти демо закрывают майлстоун «Симуляторы и интерактив»: они превращают абстрактные понятия (токены, softmax-распределение, attention) в наглядные интерактивные модели.</p>
+  </div>
+
+  <div class="lesson-nav">
+    <a href="topic6.html"><span class="lbl">← Назад</span><div class="ttl">Тема 6</div></a>
+    <a class="next" href="assistant.html"><span class="lbl">Далее →</span><div class="ttl">ИИ-ассистент</div></a>
+  </div>
+</article>
+
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+<script src="js/lab.js"></script>
+</body>
+</html>

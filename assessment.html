@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контроль и оценивание — Введение в современные LLM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<article class="article">
+  <span class="kicker">Контроль · автоматическая оценка</span>
+  <h1>✅ Контроль и оценивание</h1>
+  <p>Проверка знаний идёт автоматически: тесты дают мгновенный результат с пояснениями, а результаты сохраняются и влияют на ваш <a href="progress.html">прогресс</a>.</p>
+
+  <h2>Тесты по темам</h2>
+  <p>Короткий тест есть в конце каждой темы:</p>
+  <div class="grid grid-3">
+    <a class="card" href="topic1.html#quiz-mount"><span class="tag">Тема 1</span><h3>Что такое LLM</h3><p>4 вопроса</p></a>
+    <a class="card" href="topic2.html#quiz-mount"><span class="tag">Тема 2</span><h3>Attention</h3><p>5 вопросов</p></a>
+    <a class="card" href="topic3.html#quiz-mount"><span class="tag">Тема 3</span><h3>Decoder-only</h3><p>5 вопросов</p></a>
+    <a class="card" href="topic4.html#quiz-mount"><span class="tag">Тема 4</span><h3>Обучение</h3><p>5 вопросов</p></a>
+    <a class="card" href="topic5.html#quiz-mount"><span class="tag">Тема 5</span><h3>Alignment</h3><p>5 вопросов</p></a>
+    <a class="card" href="topic6.html#quiz-mount"><span class="tag">Тема 6</span><h3>Современные LLM</h3><p>5 вопросов</p></a>
+  </div>
+
+  <div class="divider"></div>
+
+  <h2>🏁 Итоговый экзамен</h2>
+  <p>10 вопросов по всему курсу. Проходной балл — <strong>60%</strong>. Можно пересдавать; засчитывается лучший результат.</p>
+  <div id="quiz-mount"></div>
+
+  <div class="callout cyan">
+    <span class="t">Критерии оценивания</span>
+    <div class="table-wrap"><table>
+      <tr><th>Результат итогового теста</th><th>Оценка</th></tr>
+      <tr><td>90–100%</td><td>Отлично</td></tr>
+      <tr><td>75–89%</td><td>Хорошо</td></tr>
+      <tr><td>60–74%</td><td>Удовлетворительно (зачёт)</td></tr>
+      <tr><td>&lt; 60%</td><td>Требуется пересдача</td></tr>
+    </table></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="t">💡 На защите</span>
+    <p>Этот раздел закрывает майлстоун «Автоматизация оценки»: тесты проверяются мгновенно, с пояснениями и сохранением результата. Аналитика по результатам — на странице <a href="progress.html">«Прогресс»</a>.</p>
+  </div>
+
+  <div class="lesson-nav">
+    <a href="assistant.html"><span class="lbl">← Назад</span><div class="ttl">ИИ-ассистент</div></a>
+    <a class="next" href="progress.html"><span class="lbl">Далее →</span><div class="ttl">Прогресс и достижения</div></a>
+  </div>
+</article>
+
+<div id="site-footer"></div>
+<script>
+window.QUIZ = { id: 'final', questions: [
+  { q: 'Базовая задача любой LLM:', opts: ['Классификация изображений','Предсказание следующего токена','Шифрование','Сжатие видео'], answer: 1, explain: 'Из неё выводятся все остальные способности.' },
+  { q: 'Год выхода статьи «Attention is All You Need»:', opts: ['2013','2015','2017','2020'], answer: 2, explain: 'Vaswani et al., 2017 — рождение Transformer.' },
+  { q: 'Тройка векторов в механизме внимания:', opts: ['Input/Output/Hidden','Query/Key/Value','Token/Pos/Embed','Loss/Grad/Weight'], answer: 1, explain: 'Q ищет, K описывает, V несёт информацию.' },
+  { q: 'BERT — это модель типа:', opts: ['Encoder-only','Decoder-only','Encoder-decoder','RNN'], answer: 0, explain: 'Двунаправленный энкодер для понимания.' },
+  { q: 'Почему decoder-only стал стандартом для генеративных LLM?', opts: ['Меньше параметров','Простота, масштабируемость, in-context learning','Не нужен attention','Работает без данных'], answer: 1, explain: 'Одна задача покрывает всё и отлично масштабируется.' },
+  { q: 'Алгоритм subword-токенизации:', opts: ['BPE','RNN','PPO','RoPE'], answer: 0, explain: 'Byte-Pair Encoding склеивает частые пары символов.' },
+  { q: 'Scaling laws утверждают, что качество…', opts: ['не зависит от масштаба','предсказуемо растёт с параметрами, данными и compute','падает с размером','зависит только от GPU'], answer: 1, explain: 'Гладкая степенная зависимость.' },
+  { q: 'RLHF использует:', opts: ['только размеченные ответы','сравнения людей и reward-модель','только синтетические данные','исключительно BPE'], answer: 1, explain: 'Reinforcement Learning from Human Feedback.' },
+  { q: 'ChatGPT публично запущен в:', opts: ['2019','2020','ноябре 2022','2024'], answer: 2, explain: 'Ноябрь 2022.' },
+  { q: 'RAG нужен, чтобы:', opts: ['ускорить токенизацию','дать модели внешние/свежие знания и снизить галлюцинации','убрать attention','уменьшить контекст'], answer: 1, explain: 'Retrieval-Augmented Generation подмешивает документы в контекст.' },
+] };
+</script>
+<script src="js/site.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>

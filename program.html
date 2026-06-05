@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Программа курса — Введение в современные LLM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<article class="article">
+  <span class="kicker">Программа</span>
+  <h1>Структура и тематический план</h1>
+  <p>Курс построен по нарастающей: каждая тема опирается на предыдущую. Ниже — план из шести тем плюс практические разделы. Рекомендуемый порядок прохождения — сверху вниз.</p>
+
+  <div class="table-wrap">
+  <table>
+    <tr><th>№</th><th>Тема</th><th>Ключевые понятия</th><th>Часы</th></tr>
+    <tr><td>1</td><td><a href="topic1.html">Что такое LLM</a></td><td>языковое моделирование, n-граммы, RNN/LSTM, «большие» модели</td><td>3</td></tr>
+    <tr><td>2</td><td><a href="topic2.html">Attention и архитектура Transformer</a></td><td>self-attention, Q·K·V, multi-head, positional encoding</td><td>4</td></tr>
+    <tr><td>3</td><td><a href="topic3.html">От encoder-decoder к decoder-only</a></td><td>BERT, GPT, T5, causal mask, in-context learning</td><td>4</td></tr>
+    <tr><td>4</td><td><a href="topic4.html">Как обучаются языковые модели</a></td><td>токенизация (BPE), pretraining, scaling laws, эмерджентность</td><td>4</td></tr>
+    <tr><td>5</td><td><a href="topic5.html">Alignment и история ChatGPT</a></td><td>SFT, RLHF, DPO, хронология GPT</td><td>4</td></tr>
+    <tr><td>6</td><td><a href="topic6.html">Современные LLM</a></td><td>reasoning, мультимодальность, контекст, RAG, MoE, агенты</td><td>5</td></tr>
+  </table>
+  </div>
+
+  <div class="callout cyan">
+    <span class="t">Практические разделы (сквозные)</span>
+    <p>🧪 <a href="lab.html">Лаборатория</a> — интерактивные демо · 🤖 <a href="assistant.html">ИИ-ассистент</a> — база знаний · ✅ <a href="assessment.html">Контроль</a> — все тесты · 🏆 <a href="progress.html">Прогресс</a> — геймификация.</p>
+  </div>
+
+  <h2>Логика курса одной картинкой</h2>
+  <pre><code>Слово → ТОКЕН  (Тема 1, 4)
+        │
+   ВНИМАНИЕ к контексту  (Тема 2)
+        │
+  АРХИТЕКТУРА: encoder / decoder  (Тема 3)
+        │
+  ПРЕДОБУЧЕНИЕ на терабайтах текста  (Тема 4)
+        │
+  ВЫРАВНИВАНИЕ под человека: SFT + RLHF  (Тема 5)
+        │
+  СОВРЕМЕННОСТЬ: reasoning · RAG · агенты  (Тема 6)</code></pre>
+
+  <h2>Карта соответствия майлстоунам</h2>
+  <p>Этот сайт спроектирован как цифровая дисциплина и закрывает все этапы программы курса:</p>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Майлстоун</th><th>Реализация на сайте</th></tr>
+    <tr><td>M1 · Цифровое ядро</td><td>структура сайта, программа, 6 тем</td></tr>
+    <tr><td>M2 · AI-контент и база знаний</td><td><a href="assistant.html">ИИ-ассистент</a> + материалы тем</td></tr>
+    <tr><td>M3 · Автоматизация оценки</td><td><a href="assessment.html">авто-тесты</a> с мгновенной проверкой</td></tr>
+    <tr><td>M4 · Аналитика и геймификация</td><td><a href="progress.html">бейджи, очки, трекер</a></td></tr>
+    <tr><td>M5 · Симуляторы и интерактив</td><td><a href="lab.html">Лаборатория</a>: 3 демо</td></tr>
+    <tr><td>M6 · AI-оркестрация</td><td><a href="methodology.html">Методология</a></td></tr>
+  </table>
+  </div>
+
+  <div class="lesson-nav">
+    <a href="about.html"><span class="lbl">← Назад</span><div class="ttl">О курсе</div></a>
+    <a class="next" href="topic1.html"><span class="lbl">Далее →</span><div class="ttl">Тема 1. Что такое LLM</div></a>
+  </div>
+</article>
+
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+</body>
+</html>

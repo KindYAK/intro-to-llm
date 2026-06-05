@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тема 3. Encoder → Decoder-only — Введение в современные LLM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<article class="article">
+  <span class="kicker">Тема 3 · 4 ак. часа</span>
+  <h1>От encoder-decoder к decoder-only (GPT)</h1>
+  <div class="meta"><span>🎯 цель: понять три ветви архитектур и почему победил decoder-only</span></div>
+
+  <div class="callout">
+    <span class="t">Цель темы</span>
+    <p>Разобраться в трёх семействах трансформеров — encoder-only, decoder-only, encoder-decoder — и понять, почему именно <strong>decoder-only</strong> стал основой ChatGPT, GPT-4, Llama, Claude и др.</p>
+  </div>
+
+  <h2>1. Три ветви одной архитектуры</h2>
+  <p>Из блоков Transformer (см. <a href="topic2.html">Тему 2</a>) можно собрать три разных типа моделей:</p>
+
+  <div class="table-wrap">
+  <table>
+    <tr><th>Тип</th><th>Пример</th><th>Как «видит» текст</th><th>Для чего</th></tr>
+    <tr><td><strong>Encoder-only</strong></td><td>BERT</td><td>двунаправленно (всё сразу)</td><td>понимание: классификация, поиск, разметка</td></tr>
+    <tr><td><strong>Decoder-only</strong></td><td>GPT, Llama, Claude</td><td>только влево (предыдущие токены)</td><td>генерация текста</td></tr>
+    <tr><td><strong>Encoder-decoder</strong></td><td>T5, BART</td><td>энкодер — всё, декодер — слева</td><td>seq2seq: перевод, суммаризация</td></tr>
+  </table>
+  </div>
+
+  <h2>2. Encoder-only: BERT и понимание</h2>
+  <p><strong>BERT</strong> (Google, 2018) — энкодер, который читает текст <em>в обе стороны</em>. Он обучается, угадывая <em>замаскированные</em> слова (Masked Language Modeling): «Кошка [MASK] на окне» → «сидит». Поскольку BERT видит и левый, и правый контекст, он отлично «понимает» текст — но <strong>не умеет генерировать</strong> его слева направо. Идеален для классификации, поиска, извлечения сущностей.</p>
+
+  <h2>3. Decoder-only: GPT и генерация</h2>
+  <p><strong>GPT</strong> (OpenAI) — это стопка декодеров с <strong>causal-маской</strong>: каждый токен видит только <em>предыдущие</em>, но не будущие. Это естественно для генерации: мы пишем слева направо и не должны «подсматривать» ответ.</p>
+  <div class="callout cyan">
+    <span class="t">Causal (каузальная) маска</span>
+    <p>В attention будущие позиции «зануляются», чтобы при предсказании токена №5 модель не видела токены 6, 7, 8… Так модель учится честно предсказывать продолжение.</p>
+  </div>
+  <p>Задача обучения предельно проста: <strong>предсказать следующий токен</strong>. Но именно из-за этой простоты модель можно масштабировать почти без ограничений и обучать на любом тексте без разметки.</p>
+
+  <h2>4. Encoder-decoder: T5 и seq2seq</h2>
+  <p>Модели вроде <strong>T5</strong> и <strong>BART</strong> сохраняют обе части: энкодер «понимает» вход, декодер генерирует выход. Это естественно для задач «вход → выход»: перевод, суммаризация. T5 свёл все задачи к формату «текст-в-текст».</p>
+
+  <h2>5. Почему decoder-only победил</h2>
+  <p>К 2020–2023 годам генеративные LLM сошлись на decoder-only. Причины:</p>
+  <ul>
+    <li><strong>Простота и универсальность.</strong> Одна задача (предсказание токена) покрывает почти всё: вопрос-ответ, перевод, код — всё переформулируется как «продолжи текст».</li>
+    <li><strong>Масштабируемость.</strong> Архитектура проще, обучать на сырых текстах легче — отлично подходит для огромных моделей.</li>
+    <li><strong>In-context learning.</strong> Большим decoder-only моделям можно давать примеры прямо в запросе — без переобучения (см. ниже).</li>
+    <li><strong>Один формат — много задач.</strong> Не нужно отдельной «головы» под каждую задачу.</li>
+  </ul>
+
+  <h2>6. In-context learning — суперспособность GPT-3</h2>
+  <p>Оказалось, что достаточно крупная decoder-only модель умеет «учиться на лету» из самого запроса:</p>
+  <pre><code>Переведи на французский:
+море → mer
+небо → ciel
+солнце →            ← модель продолжит: soleil</code></pre>
+  <ul>
+    <li><strong>Zero-shot</strong> — задача без примеров.</li>
+    <li><strong>Few-shot</strong> — несколько примеров прямо в промпте.</li>
+  </ul>
+  <p>Модель не дообучается — она <em>распознаёт паттерн</em> в контексте и продолжает его. Это открытие GPT-3 (2020) сделало промпт-инжиниринг возможным.</p>
+
+  <div class="callout warn">
+    <span class="t">Важно не путать</span>
+    <p>BERT нельзя «попросить» написать эссе — он не генератор. GPT можно использовать и для понимания, и для генерации. Поэтому для универсальных ассистентов выбрали именно GPT-подобную (decoder-only) ветвь.</p>
+  </div>
+
+  <h2>Итоги темы</h2>
+  <ul>
+    <li>Три ветви: encoder-only (BERT), decoder-only (GPT), encoder-decoder (T5).</li>
+    <li>BERT понимает (двунаправленно), GPT генерирует (causal-маска).</li>
+    <li>Decoder-only победил за простоту, масштабируемость и in-context learning.</li>
+    <li>Few-shot/zero-shot: модель учится из примеров прямо в промпте.</li>
+  </ul>
+
+  <h2>✅ Проверьте себя</h2>
+  <div id="quiz-mount"></div>
+
+  <div class="complete-bar">
+    <button id="mark-read" class="btn" data-topic="3">Отметить тему как пройденную</button>
+    <span style="color:var(--text-dim)">Прогресс сохранится автоматически.</span>
+  </div>
+
+  <div class="lesson-nav">
+    <a href="topic2.html"><span class="lbl">← Назад</span><div class="ttl">Тема 2. Attention</div></a>
+    <a class="next" href="topic4.html"><span class="lbl">Далее →</span><div class="ttl">Тема 4. Как обучаются модели</div></a>
+  </div>
+</article>
+
+<div id="site-footer"></div>
+<script>
+window.QUIZ = { id: 'topic3', questions: [
+  { q: 'К какому типу относится BERT?', opts: ['Decoder-only','Encoder-only','Encoder-decoder','RNN'], answer: 1, explain: 'BERT — двунаправленный энкодер для понимания текста.' },
+  { q: 'Что такое causal-маска в decoder-only моделях?', opts: ['Запрет смотреть на будущие токены','Маскирование случайных слов','Сжатие словаря','Метод токенизации'], answer: 0, explain: 'Каждый токен видит только предыдущие — это нужно для честной генерации слева направо.' },
+  { q: 'Почему decoder-only архитектура победила для генеративных LLM?', opts: ['Она требует меньше данных','Простота, масштабируемость и in-context learning','У неё нет attention','Она быстрее BERT в понимании'], answer: 1, explain: 'Одна простая задача покрывает всё и отлично масштабируется.' },
+  { q: 'Few-shot learning — это…', opts: ['Дообучение модели на новом датасете','Подача нескольких примеров прямо в промпте без переобучения','Уменьшение числа параметров','Тип токенизации'], answer: 1, explain: 'Модель распознаёт паттерн в контексте и продолжает его, не меняя веса.' },
+  { q: 'Для чего лучше всего подходит encoder-decoder (T5)?', opts: ['Классификации одного предложения','Задач «вход→выход», например перевода','Генерации без входа','Только для эмбеддингов'], answer: 1, explain: 'Энкодер понимает вход, декодер генерирует выход — это seq2seq.' },
+] };
+</script>
+<script src="js/site.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>
